@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="790" height="248" viewBox="0 0 790 248" role="img" aria-label="Synthetic refund run: abort, hold, commit, one ledger write">
+<rect width="790" height="248" rx="14" fill="#111c2b"/>
+<text x="28" y="38" fill="#9de8cb" font-family="monospace" font-size="20" xml:space="preserve">$ npm run test:interruption-continuity-resumption</text>
+<text x="28" y="72" fill="#ffffff" font-family="monospace" font-size="20" xml:space="preserve">Synthetic refund REF-1047</text>
+<text x="28" y="106" fill="#ffbd8e" font-family="monospace" font-size="20" xml:space="preserve">Challenge takes effect before commit      ABORT</text>
+<text x="28" y="140" fill="#ffdf8e" font-family="monospace" font-size="20" xml:space="preserve">Fresh attempt while under review          HOLD</text>
+<text x="28" y="174" fill="#9de8cb" font-family="monospace" font-size="20" xml:space="preserve">Fresh attempt after approval confirmed    COMMIT</text>
+<text x="28" y="208" fill="#ffffff" font-family="monospace" font-size="20" xml:space="preserve">Refund ledger writes: 1                    PASS</text>
+</svg>
