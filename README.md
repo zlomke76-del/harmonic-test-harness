@@ -1,9 +1,24 @@
 # Harmonic Public Test Harness
 
-This repository is a **public examination and integration harness** for Harmonic.
-It does **not** contain the private Harmonic runtime.
+![Local synthetic refund run showing abort after a challenge, hold during review, and one ledger write after confirmation](docs/public/refund-receiver-run.svg)
 
-The harness supplies explicit, bounded test evidence to the configured Harmonic API, preserves returned governance dispositions, and provides synthetic consequence boundaries for reproducible examination of determination and enforcement behavior.
+An agent can queue an approved action, then try to execute it after that approval has changed. The Harmonic Public Test Harness lets you test what happens to the same action when authority changes before it takes effect.
+
+- **Run the refund scenario locally.** Watch the receiver abort a prepared attempt, hold a fresh attempt during review, and commit once after approval is confirmed.
+- **Test superseded authority.** The same refund is denied under the old approval and can commit under a new approval from the replacement authority.
+- **Compare raw and governed execution.** Submit the same frozen NDA proposal with preserving and defeating authority changes through the configured Harmonic API.
+- **Inspect the receiver evidence.** Follow the ordered journal from the authority change through each attempt and count the actual writes in the synthetic ledger.
+- **Replay preserved examination fixtures.** Use the published validation commands to check specific claims and their scope.
+
+The preview summarizes an actual run of the bundled synthetic receiver. From the repo root, run the same scenario with Node.js 22.13+ and npm. It needs no API key or package install.
+
+```bash
+npm run test:interruption-continuity-resumption
+```
+
+Look for the `receiver-outcome` entries and the `ledger` for `REF-1047` under `runs.primary`. The run includes a separate control refund with its own action ID.
+
+This repository does **not** contain the private Harmonic runtime. The [Harmonic public reference repository](https://github.com/zlomke76-del/harmonic-public) contains the architecture contract, reference evaluator, and preserved evidence.
 
 **Start here:** [`BREAK THIS FIRST`](docs/public/BREAK_THIS_FIRST.md) · [`Contributing`](CONTRIBUTING.md) · [`Claim boundaries`](docs/public/CLAIM_BOUNDARIES.md) · [`Validation`](docs/public/VALIDATION.md)
 
