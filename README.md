@@ -46,6 +46,10 @@ Unless an examination explicitly says otherwise, this repository does **not** cl
 
 See [`docs/public/CLAIM_BOUNDARIES.md`](docs/public/CLAIM_BOUNDARIES.md).
 
+## Local MCP examination server
+
+Compatible AI clients can discover public claim boundaries and execute the fixed, credential-free synthetic refund examination through `npm run mcp`. See [MCP integration](docs/public/MCP.md). This does not expose live Harmonic requests or execution permits.
+
 ## Quick start
 
 Requirements:
